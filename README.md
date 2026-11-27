@@ -1,5 +1,7 @@
 # Exchange View
 
+[![check](https://github.com/it-solutionsusa/exchange-view/actions/workflows/check.yml/badge.svg)](https://github.com/it-solutionsusa/exchange-view/actions/workflows/check.yml) [![Provenance](https://img.shields.io/badge/provenance-SHA--256%20signed%20%2B%20Bitcoin%20timestamp-f7931a)](PROVENANCE/README.md) [![License: MIT](https://img.shields.io/badge/license-MIT-c9a85a)](LICENSE)
+
 A private, self-hosted web reader for Microsoft 365 (Exchange Online) mailboxes.
 
 Exchange View shows several mailboxes in one dark, quiet interface. It runs as a single Node.js process with no dependencies, signs in to Microsoft Graph with a certificate, and listens on the loopback interface only.

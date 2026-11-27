@@ -4,10 +4,10 @@ Proof of authorship and integrity for this release of Exchange View.
 
 | Item | Value |
 |---|---|
-| Release | 1.0.0 |
+| Release | 1.0.1 |
 | Author | Ioannis Alexander Konstas |
-| Files fingerprinted | 16 (every file in the release outside this folder) |
-| SHA256SUMS SHA-256 | `78938247c899b6c295944f981324d2a124f67d59f0a2e93a5fed9dd12eb37f58` |
+| Files fingerprinted | 17 (every file in the release outside this folder) |
+| SHA256SUMS SHA-256 | `3a883ca2a16f6b087e438bcc55c38cc6259e088c839209acaa6eb33b68e77efc` |
 | Signed with | IT Solutions USA Code Signing certificate (serial `096BA77BAC684500AB915CCEAA808817CB43411E`), issued by I.T. Solutions USA Local Root CA |
 | Timestamp | OpenTimestamps, submitted on 27 November 2026 and anchored in the Bitcoin blockchain |
 

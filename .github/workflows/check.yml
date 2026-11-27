@@ -1,0 +1,41 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Syntax and provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Server syntax
+        run: node --check src/server.mjs
+
+      - name: Example configuration is valid JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('config.example.json','utf8'))"
+
+      - name: No secrets or local settings are tracked
+        run: |
+          if git ls-files | grep -E '(^|/)config\.json$|^certs/|^data/|\.pfx$|\.key$'; then
+            echo "A private file is tracked"; exit 1
+          fi
+          if git grep -I -l -E 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' -- . ':!.github'; then
+            echo "A private key is tracked"; exit 1
+          fi
+
+      - name: Signed file list matches every file
+        run: bash PROVENANCE/verify.sh

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exchange View: a private web reader for Microsoft 365 mailboxes</title>
+<meta name="description" content="Exchange View is a private, self-hosted web reader for Microsoft 365 (Exchange Online) mailboxes. One Node.js process, no dependencies, certificate sign-in, loopback only.">
+<meta name="author" content="Ioannis Alexander Konstas">
+<meta property="og:title" content="Exchange View">
+<meta property="og:description" content="A private, self-hosted web reader for Microsoft 365 (Exchange Online) mailboxes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://it-solutionsusa.github.io/exchange-view/images/all-inboxes.png">
+<style>
+:root{--bg:#000;--card:#0b0a08;--line:#2a2317;--gold:#c9a85a;--gold2:#e7c66b;--text:#ece8dd;--mut:#a39e90}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+a{color:var(--gold2);text-underline-offset:3px;text-decoration-color:#6b5a33}a:hover{text-decoration-color:var(--gold2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 0}
+.name{font-size:20px;color:var(--gold2);letter-spacing:.3px;text-decoration:none}
+nav{display:flex;gap:26px;flex-wrap:wrap;font:13px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--gold2)}
+.hero{padding-top:76px;padding-bottom:40px}
+.eb{font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1{font-weight:400;font-size:clamp(34px,5.4vw,56px);line-height:1.12;margin:0 0 20px;color:var(--gold2);letter-spacing:.2px;max-width:17ch}
+.lede{font-size:20px;color:#d9d3c4;max-width:62ch;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:600 15px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:13px 22px;border-radius:8px;text-decoration:none;border:1px solid var(--gold)}
+.btn.gold{background:linear-gradient(180deg,#e7c66b,#c9a85a);color:#14110a;border-color:transparent}.btn.line{color:var(--gold2)}
+.shot{margin:46px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.shot img{display:block;width:100%;height:auto}
+figcaption{font:13px/1.5 ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;color:var(--mut);padding:10px 16px;border-top:1px solid var(--line)}
+section{padding:66px 0;border-top:1px solid var(--line)}
+h2{font-weight:400;font-size:32px;color:var(--gold2);margin:0 0 10px}
+.sub{color:var(--mut);max-width:66ch;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--card)}
+.card h3{font-weight:400;font-size:20px;color:var(--gold2);margin:0 0 8px}
+.card p{margin:0;color:#cfc9ba;font-size:16px;line-height:1.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:0 0 10px}
+pre{margin:0;background:#070604;border:1px solid var(--line);border-radius:10px;padding:18px 20px;overflow:auto;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#e6dcc6}
+code{font:14.5px ui-monospace,Menlo,Consolas,monospace;color:#e6dcc6}
+table{border-collapse:collapse;width:100%;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,Arial,sans-serif}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+td.h{word-break:break-all;font:13.5px/1.5 ui-monospace,Menlo,monospace;color:#e6dcc6}
+.tbl{border:1px solid var(--line);border-radius:10px;overflow:auto;background:var(--card)}tr:last-child td{border-bottom:0}
+.note{font:14.5px/1.6 ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;color:var(--mut);margin:16px 0 0;max-width:74ch}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;font:14px/1.7 ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;color:var(--mut)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{padding-top:50px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="name" href="#top">Exchange View</a>
+  <nav aria-label="Sections"><a href="#features">Features</a><a href="#security">Security</a><a href="#start">Quick start</a><a href="#verify">Verify</a><a href="https://github.com/it-solutionsusa/exchange-view">GitHub</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <p class="eb">Open source &middot; MIT &middot; Version 1.0.0</p>
+  <h1>A private web reader for Microsoft 365 mailboxes</h1>
+  <p class="lede">Exchange View shows several Exchange Online mailboxes in one dark, quiet interface. It runs as a single Node.js process with no dependencies, signs in to Microsoft Graph with a certificate, and listens on your own machine only.</p>
+  <div class="btns">
+    <a class="btn gold" href="https://github.com/it-solutionsusa/exchange-view">View the code on GitHub</a>
+    <a class="btn line" href="https://github.com/it-solutionsusa/exchange-view/blob/main/docs/SETUP.md">Read the setup guide</a>
+  </div>
+  <figure class="shot"><img src="images/all-inboxes.png" width="2880" height="1720" alt="Exchange View showing the All inboxes list on the left and an open message on the right"><figcaption>All inboxes, with a message open. The screenshots show fictional demo data.</figcaption></figure>
+</div>
+
+<section id="features"><div class="wrap">
+  <h2>What it does</h2>
+  <p class="sub">Everything you need to read and clear mail across several mailboxes, and nothing that sends your mail anywhere else.</p>
+  <div class="grid">
+    <div class="card"><h3>All inboxes in one list</h3><p>The newest Inbox mail of every mailbox, newest first, each message marked with the mailbox it belongs to.</p></div>
+    <div class="card"><h3>A calm reading view</h3><p>A dark reading style replaces each sender's colours and fonts. The original is one click away.</p></div>
+    <div class="card"><h3>The everyday actions</h3><p>Reply, reply all, delete, mark unread, search a folder, download attachments, and move Junk back to the Inbox.</p></div>
+    <div class="card"><h3>Sender blocking</h3><p>Block an address, or the address and its domain. Your own domains and major providers can never be blocked.</p></div>
+    <div class="card"><h3>Clear every inbox</h3><p>One button moves all Inbox mail to Deleted Items, after a confirmation that shows the count per mailbox.</p></div>
+    <div class="card"><h3>Optional junk job</h3><p>Blocks senders that Microsoft verified and filed as Junk, then deletes the Junk. It is off until you turn it on.</p></div>
+  </div>
+  <figure class="shot"><img src="images/message-list.png" width="2880" height="1720" alt="Exchange View message list with mailboxes and folders on the left"><figcaption>Mailboxes and folders on the left, the message list beside them.</figcaption></figure>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <h2>Built to be safe by default</h2>
+  <p class="sub">Email is untrusted content, and a mail reader holds the keys to your mailboxes. These decisions follow from that.</p>
+  <div class="two">
+    <ul class="plain">
+      <li><b>Loopback only.</b> The server accepts connections from the same machine and refuses any other <code>Host</code>. You put your own VPN or authenticating proxy in front of it.</li>
+      <li><b>No stored password.</b> It signs in to Microsoft Graph with a certificate. There is no client secret and no user password anywhere.</li>
+      <li><b>Only the mailboxes you list.</b> Access can be limited in Exchange to a named set of mailboxes.</li>
+      <li><b>No mail on disk.</b> Messages are fetched when you open them and are never cached.</li>
+    </ul>
+    <ul class="plain">
+      <li><b>Messages cannot run code.</b> Each one is shown in a sandboxed frame with scripts, forms and plugins removed.</li>
+      <li><b>No tracking pixels.</b> Remote pictures stay off until you ask for them.</li>
+      <li><b>No cross-site requests.</b> Anything that changes mail must come from the page's own origin.</li>
+      <li><b>No dependencies.</b> Nothing to audit beyond this repository and Node.js itself.</li>
+    </ul>
+  </div>
+  <p class="note">The full design is in the <a href="https://github.com/it-solutionsusa/exchange-view/blob/main/docs/ARCHITECTURE.md">architecture notes</a>.</p>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>Quick start</h2>
+  <p class="sub">You need Node.js 20 or later, and a Microsoft 365 tenant where you can register an application and grant it mail permissions.</p>
+<pre>git clone https://github.com/it-solutionsusa/exchange-view.git
+cd exchange-view
+cp config.example.json config.json    # then fill it in
+node src/server.mjs</pre>
+  <p class="note">Open <code>http://127.0.0.1:9104/</code>. The <a href="https://github.com/it-solutionsusa/exchange-view/blob/main/docs/SETUP.md">setup guide</a> covers the certificate, the app registration, the permissions and running it as a service.</p>
+</div></section>
+
+<section id="verify"><div class="wrap">
+  <h2>Signed and recorded in the Bitcoin blockchain</h2>
+  <p class="sub">Every file in the release has a SHA-256 fingerprint. The list of fingerprints is signed, and the fingerprint of that list was submitted to the Bitcoin blockchain through OpenTimestamps on 27 November 2026.</p>
+  <div class="tbl"><table>
+    <tr><th>Release</th><td>1.0.0, tag <code>v1.0.0</code>, signed commit and tag</td></tr>
+    <tr><th>Author</th><td>Ioannis Alexander Konstas</td></tr>
+    <tr><th>Signed file list</th><td class="h">78938247c899b6c295944f981324d2a124f67d59f0a2e93a5fed9dd12eb37f58</td></tr>
+    <tr><th>Certificate serial</th><td class="h">096BA77BAC684500AB915CCEAA808817CB43411E</td></tr>
+    <tr><th>Timestamp proof</th><td><code>PROVENANCE/SHA256SUMS.ots</code></td></tr>
+  </table></div>
+  <p class="note">Check any copy with one command, from the root of a clone:</p>
+<pre>bash PROVENANCE/verify.sh</pre>
+  <p class="note">A timestamp is confirmed once its Bitcoin block is mined, a few hours after submission, and the proof file in the repository is updated when that happens. The signing certificate comes from a private root, not one that browsers trust by default: the signature shows the files match the signed list, and the Bitcoin record shows when. Step-by-step checks are in the <a href="https://github.com/it-solutionsusa/exchange-view/blob/main/PROVENANCE/README.md">provenance notes</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Exchange View is released under the <a href="https://github.com/it-solutionsusa/exchange-view/blob/main/LICENSE">MIT License</a>. Copyright &copy; 2026 Ioannis Alexander Konstas.<br>
+  Microsoft 365 and Exchange Online are trademarks of Microsoft. This project is independent and is not affiliated with Microsoft.
+</div></footer>
+</body>
+</html>

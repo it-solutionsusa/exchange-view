@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;font:14px/1.7 ui-san
 
 <main id="top">
 <div class="wrap hero">
-  <p class="eb">Open source &middot; MIT &middot; Version 1.0.0</p>
+  <p class="eb">Open source &middot; MIT &middot; Version 1.0.1</p>
   <h1>A private web reader for Microsoft 365 mailboxes</h1>
   <p class="lede">Exchange View shows several Exchange Online mailboxes in one dark, quiet interface. It runs as a single Node.js process with no dependencies, signs in to Microsoft Graph with a certificate, and listens on your own machine only.</p>
   <div class="btns">
@@ -116,17 +116,17 @@ node src/server.mjs</pre>
 
 <section id="verify"><div class="wrap">
   <h2>Signed and recorded in the Bitcoin blockchain</h2>
-  <p class="sub">Every file in the release has a SHA-256 fingerprint. The list of fingerprints is signed, and the fingerprint of that list was submitted to the Bitcoin blockchain through OpenTimestamps on 27 November 2026.</p>
+  <p class="sub">Every file in the release has a SHA-256 fingerprint. The list of fingerprints is signed, and the fingerprint of that list is recorded in the Bitcoin blockchain through OpenTimestamps. Release 1.0.0 was confirmed in Bitcoin block 977841 on 27 November 2026.</p>
   <div class="tbl"><table>
-    <tr><th>Release</th><td>1.0.0, tag <code>v1.0.0</code>, signed commit and tag</td></tr>
+    <tr><th>Release</th><td>1.0.1, tag <code>v1.0.1</code>, signed commit and tag</td></tr>
     <tr><th>Author</th><td>Ioannis Alexander Konstas</td></tr>
-    <tr><th>Signed file list</th><td class="h">78938247c899b6c295944f981324d2a124f67d59f0a2e93a5fed9dd12eb37f58</td></tr>
+    <tr><th>Signed file list</th><td class="h">3a883ca2a16f6b087e438bcc55c38cc6259e088c839209acaa6eb33b68e77efc</td></tr>
     <tr><th>Certificate serial</th><td class="h">096BA77BAC684500AB915CCEAA808817CB43411E</td></tr>
     <tr><th>Timestamp proof</th><td><code>PROVENANCE/SHA256SUMS.ots</code></td></tr>
   </table></div>
   <p class="note">Check any copy with one command, from the root of a clone:</p>
 <pre>bash PROVENANCE/verify.sh</pre>
-  <p class="note">A timestamp is confirmed once its Bitcoin block is mined, a few hours after submission, and the proof file in the repository is updated when that happens. The signing certificate comes from a private root, not one that browsers trust by default: the signature shows the files match the signed list, and the Bitcoin record shows when. Step-by-step checks are in the <a href="https://github.com/it-solutionsusa/exchange-view/blob/main/PROVENANCE/README.md">provenance notes</a>.</p>
+  <p class="note">Each new release is submitted the same way. Its timestamp is confirmed once a Bitcoin block is mined, a few hours after submission, and the proof file in the repository is updated when that happens. The signing certificate comes from a private root, not one that browsers trust by default: the signature shows the files match the signed list, and the Bitcoin record shows when. Step-by-step checks are in the <a href="https://github.com/it-solutionsusa/exchange-view/blob/main/PROVENANCE/README.md">provenance notes</a>.</p>
 </div></section>
 </main>
 

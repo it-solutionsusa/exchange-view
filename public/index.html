@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- Exchange View. Copyright (c) 2026 Ioannis Alexander Konstas. See LICENSE. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail</title>
+<style>
+:root{--bg:#000;--pane:#0b0906;--pane2:#100d08;--line:#2a2317;--gold:#d6b061;--gold2:#ffdc8c;--text:#ece4d2;--dim:#9a917e;--red:#e08a7a}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:232px 380px 1fr;grid-template-rows:52px 1fr;height:100vh}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--pane)}
+.brand{color:var(--gold2);font-weight:600;font-size:17px;letter-spacing:.4px}.brand span{color:var(--dim);font-weight:400;font-size:12px;margin-left:8px}
+#q{flex:1;max-width:520px;background:#000;border:1px solid var(--line);border-radius:18px;color:var(--text);padding:7px 14px;font:inherit;outline:none}#q:focus{border-color:var(--gold)}
+.ws{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:18px;padding:0 12px;color:var(--gold);background:linear-gradient(180deg,#120e07,#000);transition:border-color .15s}.ws:focus-within{border-color:var(--gold)}
+#ws{width:150px;background:transparent;border:0;outline:none;color:var(--text);font:inherit;padding:7px 0;transition:width .2s}#ws:focus{width:260px}#ws::placeholder{color:var(--gold);opacity:.75;letter-spacing:.3px}
+.top a{color:var(--gold);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:16px;padding:5px 12px}.top a:hover{border-color:var(--gold)}
+#job{margin-left:auto;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.side{background:var(--pane);border-right:1px solid var(--line);overflow:auto;padding:10px 8px}
+.box{margin-bottom:6px}.boxname{display:flex;align-items:center;gap:6px;padding:7px 8px;color:var(--gold);font-size:12.5px;font-weight:600;cursor:pointer;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.boxname:hover{background:var(--pane2)}.boxname:before{content:"▸";font-size:10px;color:var(--dim)}.box.open .boxname:before{content:"▾"}
+.fold{display:none}.box.open .fold{display:block}
+.f{display:flex;justify-content:space-between;padding:6px 10px 6px 24px;border-radius:8px;cursor:pointer;color:var(--text)}.f:hover{background:var(--pane2)}
+.f.on{background:#1a150c;color:var(--gold2);box-shadow:inset 2px 0 0 var(--gold)}.f b{font-weight:600;color:var(--gold);font-size:12px}.f i{font-style:normal;color:var(--dim);font-size:12px}
+.list{background:var(--pane2);border-right:1px solid var(--line);overflow:auto}
+.lh{position:sticky;top:0;background:var(--pane2);border-bottom:1px solid var(--line);padding:9px 14px;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.lh strong{color:var(--gold2);font-weight:600}.lh span{color:var(--dim);font-size:12px}
+.m{padding:9px 14px 10px;border-bottom:1px solid #17120b;cursor:pointer;position:relative}.m:hover{background:#15110a}.m.on{background:#1c160c;box-shadow:inset 2px 0 0 var(--gold)}
+.m .r1{display:flex;justify-content:space-between;gap:8px}.m .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}.m .when{color:var(--dim);font-size:12px;white-space:nowrap}
+.m .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}.m .pre{color:#6f6757;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m.unread .who{color:var(--text);font-weight:600}.m.unread .sub{color:var(--gold2);font-weight:600}.m.unread:before{content:"";position:absolute;left:5px;top:16px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .qb{display:none;position:absolute;right:10px;bottom:8px;background:#000;color:var(--red);border:1px solid var(--line);border-radius:12px;padding:1px 10px;font-size:12px}.m:hover .qb{display:block}.qb:hover{border-color:var(--red)}
+.chip{font-size:10.5px;border:1px solid var(--line);border-radius:10px;padding:0 6px;margin-left:6px;color:var(--red)}
+.allin{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin:0 0 6px;border-bottom:1px solid var(--line);color:var(--gold2);font-weight:600;letter-spacing:.3px;cursor:pointer}.allin.on{background:rgba(214,176,97,.10)}.allin i{font-style:normal;font-weight:400;color:var(--dim);font-size:12.5px}
+.inbox{font-size:11px;color:var(--gold);opacity:.75;margin-top:3px;letter-spacing:.2px}.lh #delall{margin-left:10px;background:transparent;color:var(--red);border:1px solid var(--line);border-radius:14px;padding:3px 12px;font-size:12.5px;cursor:pointer}.lh #delall:hover{border-color:var(--red)}
+.more{display:block;width:100%;background:none;border:0;color:var(--gold);padding:12px}
+.read{display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+.rh{padding:16px 22px 12px;border-bottom:1px solid var(--line);background:var(--pane)}
+.rh h1{margin:0 0 8px;font:600 22px/1.3 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:var(--gold2);letter-spacing:.2px}.meta{color:var(--dim);font-size:13px;line-height:1.6}.meta b{color:var(--text);font-weight:500}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts button{background:transparent;color:var(--gold);border:1px solid var(--line);border-radius:16px;padding:5px 13px;font-size:13px}
+.acts button:hover{border-color:var(--gold)}.acts button.danger{color:var(--red)}.att a{display:inline-block;margin:8px 8px 0 0;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12.5px;text-decoration:none}
+#compose{border-bottom:1px solid var(--line);background:var(--pane);padding:12px 22px 14px}
+#rtext{width:100%;min-height:150px;resize:vertical;background:#000;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:16px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;outline:none}#rtext:focus{border-color:var(--gold)}
+.crow{display:flex;align-items:center;gap:8px;margin-top:8px}.crow span{flex:1;color:var(--dim);font-size:12.5px}.crow button{background:transparent;color:var(--gold);border:1px solid var(--line);border-radius:16px;padding:5px 16px;font-size:13px}.crow button.go{background:var(--gold);color:#000;border-color:var(--gold);font-weight:600}
+#body{flex:1;border:0;width:100%;background:#070604}
+.empty{margin:auto;color:var(--dim);text-align:center}.empty big{display:block;color:var(--gold);font-size:26px;margin-bottom:6px;letter-spacing:1px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c160c;border:1px solid var(--gold);color:var(--gold2);padding:9px 16px;border-radius:20px;display:none;max-width:80vw}
+@media(max-width:1000px){.app{grid-template-columns:190px 300px 1fr}}
+</style></head><body>
+<div class="app">
+ <div class="top"><div class="brand"><b id="brand" style="font-weight:inherit">Exchange View</b><span>private</span></div><input id="q" type="search" placeholder="Search this folder" autocomplete="off"><div id="job"></div></div>
+ <div class="side" id="side"></div>
+ <div class="list" id="list"></div>
+ <div class="read" id="read"><div class="empty"><big>✉</big>Choose a message to read</div></div>
+</div><div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur={box:null,folder:null,name:'',skip:0,q:'',id:null,pics:false,msg:null,dark:true};
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',4500);};
+async function get(p){const r=await fetch(p);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j;}
+async function post(p,b){const r=await fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j;}
+const when=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'});};
+async function loadSide(){
+  const b=await get('api/boxes');$('job').textContent=b.job&&b.job.at?'Junk check '+when(b.job.at)+': '+b.job.note:(b.junkJob?'':'Junk job off');if(b.brand){$('brand').textContent=b.brand;document.title=b.brand;}
+  $('side').innerHTML='<div class="allin on" id="allin"><span>All inboxes</span><i id="allcount"></i></div>'+b.boxes.map((x,i)=>`<div class="box${i?'':' open'}" data-box="${esc(x)}"><div class="boxname" title="${esc(x)}">${esc(x)}</div><div class="fold"></div></div>`).join('');
+  document.querySelectorAll('.boxname').forEach(n=>n.onclick=()=>{const bx=n.parentElement;bx.classList.toggle('open');if(bx.classList.contains('open'))loadFolders(bx.dataset.box);});
+  $('allin').onclick=openAll;
+  loadFolders(b.boxes[0]);await openAll();
+}
+// All inboxes: the newest Inbox mail of every mailbox in one list. Each row remembers its own mailbox.
+async function openAll(){cur={...cur,all:true,folder:'inbox',name:'All inboxes',skip:0,q:'',id:null};$('q').value='';
+  document.querySelectorAll('.f').forEach(n=>n.classList.remove('on'));$('allin').classList.add('on');
+  $('list').innerHTML='<div class="lh"><strong>All inboxes</strong><span>loading…</span></div>';await loadAll();}
+async function loadAll(){
+  try{const j=await get('api/allinbox');$('allcount').textContent=j.total||'';
+    const f=cur.q.toLowerCase(),items=f?j.items.filter(m=>(m.subject+' '+m.name+' '+m.addr+' '+m.preview).toLowerCase().includes(f)):j.items;
+    const rows=items.map(m=>`<div class="m${m.read?'':' unread'}${m.id===cur.id?' on':''}" data-id="${esc(m.id)}" data-box="${esc(m.box)}"><div class="r1"><div class="who">${esc(m.name||m.addr)}${m.blocked?'<span class="chip">blocked</span>':''}</div><div class="when">${m.att?'📎 ':''}${esc(when(m.at))}</div></div><div class="sub">${esc(m.subject)}</div><div class="pre">${esc(m.preview)}</div><div class="inbox">${esc(m.box)}</div>${m.can&&!m.blocked?'<button class="qb" title="Block this sender (address and domain) and delete their mail">Block</button>':''}</div>`).join('');
+    $('list').innerHTML=`<div class="lh"><strong>All inboxes</strong><span>${j.total} message${j.total===1?'':'s'}</span>${j.total?'<button id="delall" title="Move every Inbox message in every mailbox to Deleted Items">Delete all</button>':''}</div><div id="rows">${rows||'<div class="empty" style="padding:40px 0">Every inbox is empty.</div>'}</div>`;
+    $('rows').querySelectorAll('.m').forEach(n=>n.onclick=()=>{cur.box=n.dataset.box;openMsg(n.dataset.id);});
+    $('rows').querySelectorAll('.qb').forEach(n=>n.onclick=ev=>{ev.stopPropagation();cur.box=n.parentElement.dataset.box;block(cur.box,n.parentElement.dataset.id,'both');});
+    if($('delall'))$('delall').onclick=()=>emptyAll(j);
+  }catch(e){$('list').innerHTML=`<div class="lh"><strong>All inboxes</strong></div><div class="empty" style="padding:40px 16px;color:var(--red)">${esc(e.message)}</div>`;}
+}
+async function emptyAll(j){
+  const lines=Object.entries(j.counts).map(([b,n])=>'  '+b+': '+(n==null?'not readable':n)).join('\n');
+  if(!confirm('Delete ALL Inbox mail in every mailbox?\n\n'+lines+'\n\nTotal: '+j.total+' message(s). They are moved to Deleted Items, so you can still take them back from there.'))return;
+  $('delall').disabled=true;$('delall').textContent='Deleting…';toast('Deleting '+j.total+' message(s)…');
+  try{const r=await post('api/emptyinboxes',{confirm:'DELETE ALL INBOX MAIL'});toast(r.moved+' message(s) moved to Deleted Items');}catch(e){toast('Could not delete: '+e.message);}
+  cur.id=null;$('read').innerHTML='<div class="empty"><big>✉</big>Choose a message to read</div>';await loadAll();document.querySelectorAll('.box.open').forEach(b=>loadFolders(b.dataset.box));
+}
+async function loadFolders(box,pick){
+  const el=document.querySelector(`.box[data-box="${CSS.escape(box)}"] .fold`);
+  try{const f=await get('api/folders?box='+encodeURIComponent(box));
+    el.innerHTML=f.map(x=>`<div class="f${cur.box===box&&cur.folder===x.id?' on':''}" data-id="${esc(x.id)}" data-name="${esc(x.displayName)}"><span>${esc(x.displayName)}</span>${x.unreadItemCount?`<b>${x.unreadItemCount}</b>`:`<i>${x.totalItemCount||''}</i>`}</div>`).join('');
+    el.querySelectorAll('.f').forEach(n=>n.onclick=()=>openFolder(box,n.dataset.id,n.dataset.name));
+    if(pick&&f[0])openFolder(box,f[0].id,f[0].displayName);
+  }catch(e){el.innerHTML=`<div class="f" style="color:var(--red);cursor:default;white-space:normal">${esc(e.message)}</div>`;}
+}
+async function openFolder(box,folder,name){cur={...cur,all:false,box,folder,name,skip:0,q:'',id:null};if($('allin'))$('allin').classList.remove('on');$('q').value='';
+  document.querySelectorAll('.f').forEach(n=>n.classList.toggle('on',n.dataset.id===folder&&n.closest('.box').dataset.box===box));
+  $('list').innerHTML=`<div class="lh"><strong>${esc(name)}</strong><span>loading…</span></div>`;await loadList(false);}
+async function loadList(append){
+  if(cur.all)return loadAll();
+  try{const j=await get(`api/messages?box=${encodeURIComponent(cur.box)}&folder=${encodeURIComponent(cur.folder)}&skip=${cur.skip}&q=${encodeURIComponent(cur.q)}`);
+    const rows=j.items.map(m=>`<div class="m${m.read?'':' unread'}${m.id===cur.id?' on':''}" data-id="${esc(m.id)}"><div class="r1"><div class="who">${esc(m.name||m.addr)}${m.blocked?'<span class="chip">blocked</span>':''}</div><div class="when">${m.att?'📎 ':''}${esc(when(m.at))}</div></div><div class="sub">${esc(m.subject)}</div><div class="pre">${esc(m.preview)}</div>${m.can&&!m.blocked?'<button class="qb" title="Block this sender (address and domain) and delete their mail">Block</button>':''}</div>`).join('');
+    if(!append)$('list').innerHTML=`<div class="lh"><strong>${esc(cur.name)}</strong><span>${cur.q?'search: '+esc(cur.q):esc(cur.box.split('@')[0])}</span></div><div id="rows"></div>`;
+    document.querySelector('.more')?.remove();
+    $('rows').insertAdjacentHTML('beforeend',rows||(append?'':'<div class="empty" style="padding:40px 0">Nothing here.</div>'));
+    if(j.more){$('list').insertAdjacentHTML('beforeend','<button class="more">Show older messages</button>');document.querySelector('.more').onclick=()=>{cur.skip+=50;loadList(true);};}
+    $('rows').querySelectorAll('.m').forEach(n=>n.onclick=()=>openMsg(n.dataset.id));
+    $('rows').querySelectorAll('.qb').forEach(n=>n.onclick=ev=>{ev.stopPropagation();block(cur.box,n.parentElement.dataset.id,'both');});
+  }catch(e){$('list').innerHTML=`<div class="lh"><strong>${esc(cur.name)}</strong></div><div class="empty" style="padding:40px 16px;color:var(--red)">${esc(e.message)}</div>`;}
+}
+// Dark reading view: the email's own colours and fonts are replaced so every message reads the same way
+// (soft ivory text on black, serif type, gold for bold text, headings and links). "Original colours" shows it as sent.
+const DARKCSS=`html{background:#070604}body{margin:26px 34px 40px;max-width:860px;background:transparent;overflow-wrap:anywhere}
+body,body *{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif !important;color:#e6dcc6 !important;background-color:transparent !important;background-image:none !important;border-color:#2a2317 !important;text-shadow:none !important}
+body{font-size:16px;line-height:1.7}body *{line-height:1.7 !important}
+b,strong,b *,strong *,th{color:#ffdc8c !important;font-weight:600 !important}
+h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *{color:#ffdc8c !important;font-weight:600 !important;letter-spacing:.2px}
+a,a *{color:#d6b061 !important;text-decoration-color:#6b5a33 !important;text-underline-offset:3px}
+blockquote{border-left:2px solid #3a3020 !important;margin:12px 0 12px 4px !important;padding-left:14px !important}blockquote,blockquote *{color:#a39a86 !important}
+hr{border:0 !important;border-top:1px solid #2a2317 !important}pre{white-space:pre-wrap;font-size:15px}
+img{max-width:100%;height:auto;border-radius:4px}table{max-width:100% !important}`;
+// The message is shown in a locked frame: no scripts can run, and pictures from the internet stay off until you ask.
+function frameDoc(m,pics,dark=cur.dark){
+  let inner;
+  if(m.html){const d=new DOMParser().parseFromString(m.body,'text/html');d.querySelectorAll('script,iframe,object,embed,form,meta,link,base').forEach(n=>n.remove());
+    d.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});inner=d.body?d.body.innerHTML:'';}
+  else inner='<pre style="white-space:pre-wrap">'+esc(m.body)+'</pre>';
+  return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: ${pics?'https:':''}"><style>${dark?DARKCSS:'body{font:14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;margin:18px 22px;color:#111;background:#fff;word-wrap:break-word}img{max-width:100%;height:auto}'}</style></head><body>${inner}</body></html>`;
+}
+async function openMsg(id){cur.id=id;cur.pics=false;
+  document.querySelectorAll('.m').forEach(n=>{n.classList.toggle('on',n.dataset.id===id);if(n.dataset.id===id)n.classList.remove('unread');});
+  $('read').innerHTML='<div class="empty">Opening…</div>';
+  try{const m=await get(`api/message?box=${encodeURIComponent(cur.box)}&id=${encodeURIComponent(id)}`);cur.msg=m;
+    $('read').innerHTML=`<div class="rh"><h1>${esc(m.subject)}</h1><div class="meta"><b>${esc(m.name||m.addr)}</b> &lt;${esc(m.addr)}&gt; · ${esc(new Date(m.at).toLocaleString())}<br>To: ${esc(m.to)}${m.cc?'<br>Cc: '+esc(m.cc):''}</div>
+      ${m.att.length?`<div class="att">${m.att.map(a=>`<a href="api/attachment?box=${encodeURIComponent(cur.box)}&id=${encodeURIComponent(id)}&att=${encodeURIComponent(a.id)}">📎 ${esc(a.name)} <span style="color:var(--dim)">${Math.ceil(a.size/1024)} KB</span></a>`).join('')}</div>`:''}
+      <div class="acts"><button id="rep">Reply</button><button id="repall">Reply all</button>${cur.name==='Junk Email'?'<button id="nj">Not junk · move to Inbox</button>':''}<button id="del">Delete</button><button id="unread">Mark unread</button>${m.html?'<button id="pics">Show pictures</button>':''}${m.html?`<button id="look">${cur.dark?'Original colours':'Dark view'}</button>`:''}${m.canBlock?`<button class="danger blk" data-mode="address" title="Block ${esc(m.addr)} and delete their mail">Block address</button>`:''}${m.canBlock&&m.dom?`<button class="danger blk" data-mode="both" title="Block ${esc(m.addr)} and everything from ${esc(m.dom)}, and delete their mail">Block address + ${esc(m.dom)}</button>`:''}</div></div>
+      <div id="compose" style="display:none"><textarea id="rtext" placeholder="Write your reply…"></textarea><div class="crow"><span id="rinfo"></span><button id="rcancel">Cancel</button><button id="rsend" class="go">Send</button></div></div>
+      <iframe id="body" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>`;
+    $('body').style.background=cur.dark?'#070604':'#fff';$('body').srcdoc=frameDoc(m,false);
+    $('del').onclick=async()=>{await post('api/delete',{box:cur.box,id,forever:cur.name==='Deleted Items'});done('Deleted');};
+    $('unread').onclick=async()=>{await post('api/read',{box:cur.box,id,read:false});toast('Marked unread');loadList(false);};
+    if($('pics'))$('pics').onclick=()=>{cur.pics=true;$('body').srcdoc=frameDoc(m,true);$('pics').remove();};
+    if($('look'))$('look').onclick=()=>{cur.dark=!cur.dark;$('look').textContent=cur.dark?'Original colours':'Dark view';$('body').style.background=cur.dark?'#070604':'#fff';$('body').srcdoc=frameDoc(m,cur.pics);};
+    const compose=all=>{$('compose').style.display='block';$('compose').dataset.all=all?'1':'';$('rinfo').textContent=(all?'Reply to all':'Reply to '+(m.name||m.addr))+' · from '+cur.box;$('rtext').focus();};
+    $('rep').onclick=()=>compose(false);$('repall').onclick=()=>compose(true);
+    $('rcancel').onclick=()=>{$('compose').style.display='none';};
+    $('rsend').onclick=async()=>{const t=$('rtext').value;if(!t.trim()){toast('The reply is empty.');return;}$('rsend').disabled=true;$('rsend').textContent='Sending…';
+      try{const r=await post('api/reply',{box:cur.box,id,all:!!$('compose').dataset.all,text:t});if(r.error){toast(r.error);}else{toast('Reply sent to '+r.to.join(', '));$('compose').style.display='none';$('rtext').value='';loadFolders(cur.box);}}
+      catch(e){toast('Could not send: '+e.message);}$('rsend').disabled=false;$('rsend').textContent='Send';};
+    if($('nj'))$('nj').onclick=async()=>{const r=await post('api/notjunk',{box:cur.box,id});done('Moved to Inbox'+(r.sender?' · '+r.sender+' will not be treated as junk again':''));};
+    document.querySelectorAll('.blk').forEach(x=>x.onclick=()=>block(cur.box,id,x.dataset.mode));
+  }catch(e){$('read').innerHTML=`<div class="empty" style="color:var(--red)">${esc(e.message)}</div>`;}
+}
+// Block straight away (no question): the message leaves the list at once, the sender goes on the block list, and
+// their mail is permanently deleted from Inbox, Junk and Deleted Items.
+async function block(box,id,mode){
+  const row=document.querySelector(`.m[data-id="${CSS.escape(id)}"]`);if(row)row.remove();
+  if(cur.id===id){cur.id=null;$('read').innerHTML='<div class="empty"><big>✉</big>Blocking and deleting…</div>';}
+  toast('Blocking…');
+  try{const r=await post('api/block',{box,id,mode});
+    if(r.error){toast(r.error);}else toast(`Blocked ${r.blocked.join(' + ')} · ${r.deleted} message(s) deleted${r.note?' · '+r.note:''}`);
+  }catch(e){toast('Could not block: '+e.message);}
+  if(!cur.id)$('read').innerHTML='<div class="empty"><big>✉</big>Choose a message to read</div>';
+  cur.skip=0;loadList(false);loadFolders(box);
+}
+function done(t){toast(t);cur.id=null;$('read').innerHTML='<div class="empty"><big>✉</big>Choose a message to read</div>';cur.skip=0;loadList(false);loadFolders(cur.box);}
+let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{if(!cur.folder)return;cur.q=$('q').value.trim();cur.skip=0;loadList(false);},350);});
+window.addEventListener('unhandledrejection',e=>toast('Error: '+(e.reason&&e.reason.message||e.reason)));
+loadSide().catch(e=>{$('side').innerHTML=`<div style="color:var(--red);padding:10px">${esc(e.message)}</div>`;});
+</script></body></html>

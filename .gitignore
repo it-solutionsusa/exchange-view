@@ -1,0 +1,10 @@
+# Local settings, keys and mail data never belong in the repository
+config.json
+certs/
+data/
+*.pem
+*.pfx
+*.key
+*.log
+node_modules/
+.DS_Store

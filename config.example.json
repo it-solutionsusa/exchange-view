@@ -1,0 +1,13 @@
+{
+  "tenant": "contoso.onmicrosoft.com",
+  "clientId": "00000000-0000-0000-0000-000000000000",
+  "thumbprint": "0123456789ABCDEF0123456789ABCDEF01234567",
+  "keyFile": "certs/key.pem",
+  "mailboxes": ["you@example.com", "info@example.com"],
+  "ownDomains": ["example.com"],
+  "noAutoJunk": [],
+  "junkJob": { "enabled": false, "intervalMinutes": 15, "graceHours": 24 },
+  "port": 9104,
+  "brand": "Exchange View",
+  "dataDir": "data"
+}

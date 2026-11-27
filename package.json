@@ -1,0 +1,16 @@
+{
+  "name": "exchange-view",
+  "version": "1.0.0",
+  "description": "A private, self-hosted web reader for Microsoft 365 (Exchange Online) mailboxes.",
+  "type": "module",
+  "private": true,
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "check": "node --check src/server.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "author": "Ioannis Alexander Konstas",
+  "license": "MIT",
+  "keywords": ["exchange-online", "microsoft-365", "microsoft-graph", "mail", "self-hosted", "webmail"]
+}
